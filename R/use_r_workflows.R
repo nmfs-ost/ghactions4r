@@ -1,5 +1,6 @@
 #' Use workflow to run r cmd check on Linux, Mac, and Windows GitHub Actions
-#' @template workflow_name
+#' @param workflow_name What to name the github action workflow locally. Must
+#'  have the file extension `.yml`
 #' @param build_trigger Select the
 #'  [event that triggers the workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#events). Options are:
 #' \describe{
@@ -18,13 +19,22 @@
 #'  and Mac builds to solved a nuanced issue for packages dependent on TMB.
 #'  See this [google groups thread](https://groups.google.com/g/tmb-users/c/-GhmuuDP_OQ)
 #'  for more information.
-#' @template depends_on_quarto
+#' @param depends_on_quarto Adds an option that installs quarto as a dependency.
 #' @param additional_args A named list of additional command line arguments to be
 #'   passed to the workflow. The names of the list represent the platforms (windows,
 #'   macos, or ubuntu), and the values are character vectors of arguments.
 #'   These additional arguments are executed after the step that checks out the
 #'   repository and before the step that sets up R.
-#' @template tag_ghactions4r
+#' @param tag_ghactions4r Tag of ghactions4r workflow to pin to for the
+#'  reusable workflow. This ensures compatibility with a specific version of
+#'  ghactions4r functions. The tradeoff is that fixes will not happen
+#'  automatically; instead, the user will have to update the pinned version of
+#'  the caller workflow used. See the [ghactions4r tags](https://github.com/nmfs-ost/ghactions4r/tags).
+#'  Another option is to pin to commit hashes, but the user will need to do this
+#'  by manually editing the caller workflow after creation. See
+#'  [github documentation on security](https://docs.github.com/en/actions/reference/security/secure-use)
+#'  to understand how this is more secure. Again, the tradeoff is that the
+#'  workflow will not be automatically updated.
 #' @examples
 #' \dontrun{
 #' use_r_cmd_check(
@@ -105,9 +115,12 @@ use_r_cmd_check <- function(workflow_name = "call-r-cmd-check.yml",
 #' This workflow calculates coverage using the covr package, then creates
 #' summaries to post as a GitHub action summary or as pull request comment. All
 #' data remains in the GitHub repository.
-#' @template workflow_name
-#' @template use_public_rspm
-#' @template depends_on_quarto
+#' @inheritParams use_r_cmd_check
+#' @param use_public_rspm Use posit package manager instead of CRAN to install dependencies? The
+#'  advantage here is that dependencies are precompiled, so install should be much quicker. In
+#'  rare situations (like packages with TMB dependencies), using use_public_rspm = FALSE may be
+#'  a better option. Note a setting only needs to be specified in the yml if use_public_rspm is FALSE, so
+#'  there will be no setting added if use_public_rspm is TRUE.
 #' @param build_trigger Select the
 #'  [event that triggers the workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#events). Options are:
 #' \describe{
@@ -120,7 +133,6 @@ use_r_cmd_check <- function(workflow_name = "call-r-cmd-check.yml",
 #'  Multiple build triggers are allowed; specify them as a vector. Note that
 #'  invalid build triggers will be  silently removed as long as one build trigger
 #'  is specified correctly.
-#' @template tag_ghactions4r
 #' @export
 use_calc_cov_summaries <- function(
   workflow_name = "call-calc-cov-summaries.yml",
@@ -176,8 +188,8 @@ use_calc_cov_summaries <- function(
 #'
 #' This function was deprecated because it was replaced by use_calc_cov_summaries(),
 #' which allows all coverage calculations to remain on GitHub.
-#' @template workflow_name
-#' @template use_public_rspm
+#' @inheritParams use_r_cmd_check
+#' @inheritParams use_calc_cov_summaries
 #' @keywords internal
 #' @export
 use_calc_coverage <- function(workflow_name = "call-calc-coverage.yml", use_public_rspm = TRUE) {
@@ -201,9 +213,8 @@ use_calc_coverage <- function(workflow_name = "call-calc-coverage.yml", use_publ
 #' coverage value from the main branch on every push to main. The coverage badges are pushed
 #' to a branch called badges within the repository, which can be referenced in
 #' the readme file on main to display the current code coverage.
-#' @template workflow_name
-#' @template use_public_rspm
-#' @template depends_on_quarto
+#' @inheritParams use_r_cmd_check
+#' @inheritParams use_calc_cov_summaries
 #' @param build_trigger Select the
 #'  [event that triggers the workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#events). Options are:
 #' \describe{
@@ -214,7 +225,6 @@ use_calc_coverage <- function(workflow_name = "call-calc-coverage.yml", use_publ
 #'  Multiple build triggers are allowed; specify them as a vector. Note that
 #'  invalid build triggers will be silently removed as long as one build trigger
 #'  is specified correctly.
-#' @template tag_ghactions4r
 #' @export
 use_create_cov_badge <- function(
   workflow_name = "call-create-cov-badge.yml",
@@ -271,7 +281,7 @@ use_create_cov_badge <- function(
 #' If using the PR_comment build trigger, note that the command to run the workflow
 # 'can be modified from `/doc-and-style` to a different keyword by finding
 # \doc-and-style in the created yml file and editing it to a different term.
-#' @template workflow_name
+#' @inheritParams use_r_cmd_check
 #' @param use_rm_dollar_sign in addition to devtools::document and
 #'  styler::style_pkg, should ghactions4r::rm_dollar_sign be run? Defaults to FALSE.
 #' @param how_to_commit Where should changes made to style and documentation be
@@ -298,7 +308,6 @@ use_create_cov_badge <- function(
 #'  Only used if `use_pat = TRUE`. After
 #'  [generating the personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens),
 #' See [how to add it as a secret](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions#creating-secrets-for-a-repository).
-#' @template tag_ghactions4r
 #' @examples
 #' # set up running the doc and style workflow on each push to main, opening a
 #' # pull request to main when changes are found.
@@ -401,7 +410,7 @@ use_doc_and_style_r <- function(workflow_name = "call-doc-and-style-r.yml",
 #' For more information, see [the setup details vignette](https://nmfs-fish-tools.github.io/ghactions4r/articles/set_up.html) before
 #' running this function. This workflow will assume the website is built from
 #' a branch called `gh-pages`.
-#' @template workflow_name
+#' @inheritParams use_r_cmd_check
 #' @param build_trigger Select the
 #'  [event that triggers the workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#events). Options are:
 #' \describe{
@@ -412,7 +421,6 @@ use_doc_and_style_r <- function(workflow_name = "call-doc-and-style-r.yml",
 #'  Multiple build triggers are allowed; specify them as a vector. Note that
 #'  invalid build triggers will be silently removed as long as one build trigger
 #'  is specified correctly.
-#' @template tag_ghactions4r
 #' @inheritParams use_r_cmd_check
 #' @examples
 #' \dontrun{
@@ -462,7 +470,7 @@ use_update_pkgdown <- function(workflow_name = "call-update-pkgdown.yml",
 # ' workflow builds AND deploys the site to GitHub Pages. This workflow only builds
 #' the site, and therefore can be used to test if the build is working in cases
 #' where you do not want to deploy as well.
-#' @template workflow_name
+#' @inheritParams use_r_cmd_check
 #' @param build_trigger Select the
 #'  [event that triggers the workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#events). Options are:
 #' \describe{
@@ -475,7 +483,6 @@ use_update_pkgdown <- function(workflow_name = "call-update-pkgdown.yml",
 #'  Multiple build triggers are allowed; specify them as a vector. Note that
 #'  invalid build triggers will be silently removed as long as one build trigger
 #'  is specified correctly.
-#' @template tag_ghactions4r
 #' @inheritParams use_r_cmd_check
 #' @examples
 #' \dontrun{
@@ -525,9 +532,8 @@ use_build_pkgdown <- function(workflow_name = "call-build-pkgdown.yml",
 #' Options are "warning" or "error". Defaults to "error". If set to "error",
 #' the workflow will fail if any spelling errors are found. If set to "warning", the
 #' the workflow will pass even if spelling errors are found.
-#' @template workflow_name
+#' @inheritParams use_r_cmd_check
 #' @inheritParams use_build_pkgdown
-#' @template tag_ghactions4r
 #' @export
 use_spell_check <- function(workflow_name = "call-spell-check.yml",
                             build_trigger = "pull_request",
