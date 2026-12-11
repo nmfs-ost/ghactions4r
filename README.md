@@ -128,6 +128,10 @@ Additional details are available in the [NOAA FIT Contributing Guide](https://nm
 - [ ] Add to the "How do I use these workflows in my R package?" section of the readme, showing how to use the usethis style r function.
 - [ ] Open a pull request to main when work is ready for review!
 
+## SI Disclosure
+
+This code was augmented using GitHub Copilot. Some parts of the code and documentation is entirely SI generated, while other parts of the codebase are augmented and others are entirely created by humans. NOAA staff verified the code for accuracy before it was merged to main.
+
 ## Disclaimer
 
 “The United States Department of Commerce (DOC) GitHub project code is provided on an "as is" basis and the user assumes responsibility for its use. DOC has relinquished control of the information and no longer has responsibility to protect the integrity, confidentiality, or availability of the information. Any claims against the Department of Commerce stemming from the use of its GitHub project will be governed by all applicable Federal law. Any reference to specific commercial products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply their endorsement, recommendation or favoring by the Department of Commerce. The Department of Commerce seal and logo, or the seal and logo of a DOC bureau, shall not be used in any manner to imply endorsement of any commercial product or activity by DOC or the United States Government.”
