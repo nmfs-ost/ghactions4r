@@ -6,8 +6,19 @@ name: call-create-cov-badge
 # on specifies the build triggers. See more info at https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+# To run this workflow only when relevant files change, add a paths filter (or
+# a paths-ignore filter to exclude files) under the push or pull_request
+# triggers above. More details at https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore.
+# For example:
+    paths:
+      - 'DESCRIPTION'
+      - 'NAMESPACE'
+      - 'R/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'inst/**'
+      - '.github/workflows/call-create-cov-badge.yml'
 
 # limits permissions to write, which is the minimum permissions needed to create
 # the coverage badge.

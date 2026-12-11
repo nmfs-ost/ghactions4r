@@ -114,6 +114,7 @@ nrow
 octo
 octocov
 octoyml
+onpushpull
 openssl
 os
 ost
@@ -144,6 +145,7 @@ readme
 reflexblue
 repo
 repos
+requestpull
 rlang
 ropensci
 roxygen
@@ -163,6 +165,7 @@ styler
 sudo
 suppressWarnings
 Sys
+targetpathspaths
 tempdir
 tempfile
 testExecutionTime

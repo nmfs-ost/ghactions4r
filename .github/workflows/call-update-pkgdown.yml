@@ -3,11 +3,26 @@
 name: call-update-pkgdown
 # on specifies the build triggers. See more info at https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows
 on:
-# this workflow runs on pushes to main or master or any time a new tag is pushed
-  workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main]
     tags: ['*']
+# To run this workflow only when relevant files change, add a paths filter (or
+# a paths-ignore filter to exclude files) under the push or pull_request
+# triggers above. More details at https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore.
+# For example:
+    paths:
+      - 'DESCRIPTION'
+      - 'NAMESPACE'
+      - 'R/**'
+      - 'man/**'
+      - 'src/**'
+      - 'inst/**'
+      - 'vignettes/**'
+      - 'pkgdown/**'
+      - '_pkgdown.yml'
+      - 'README.md'
+      - 'NEWS.md'
+      - '.github/workflows/call-update-pkgdown.yml'
 
 # Give the fewest permissions possible. content is necessary.
 # https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token
