@@ -4,17 +4,27 @@
 # note that a .octocov.yml file in the repository is also necessary.
 name: call-calc-cov-summaries
 # on specifies the build triggers. See more info at https://docs.github.com/en/actions/learn-github-actions/events-that-trigger-workflows
-# The default is to run the workflow on every push to main or pull request to main.
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
+# To run this workflow only when relevant files change, add a paths filter (or
+# a paths-ignore filter to exclude files) under the push or pull_request
+# triggers above. More details at https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushpull_requestpull_request_targetpathspaths-ignore.
+# For example:
+    paths: &core_paths
+      - 'DESCRIPTION'
+      - 'NAMESPACE'
+      - 'R/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'inst/**'
+      - '.github/workflows/call-calc-cov-summaries.yml'
   pull_request:
     types: 
       - opened
     branches:
       - main
+    paths: *core_paths
 
 # limits permissions to write, as the common use case is for pull requests;
 # this means certain options may not work, but makes the workflow more secure
