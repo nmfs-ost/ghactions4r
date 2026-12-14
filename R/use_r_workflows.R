@@ -625,7 +625,7 @@ use_spell_check <- function(workflow_name = "call-spell-check.yml",
 #' @param custom_config Path to a repository-specific cSpell configuration file.
 #'   Defaults to the organization-wide configuration.
 #' @param only_new Logical. Should cSpell check only newly changed files? Defaults
-#'   to FALSE.
+#'   to `FALSE`.
 #' @template tag_ghactions4r
 #' @export
 use_cspell <- function(workflow_name = "call-cspell.yml",

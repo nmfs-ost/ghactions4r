@@ -95,9 +95,6 @@ test_that("pinning to a specific version works as expected", {
   r_cmd_check_lines <- readLines(template_path)
 
   # mock the get_tags function so API calls aren't made.
-  # local_mocked_bindings(
-  #   get_tags = function(...) fake_resp,
-  # )
   new_r_cmd_check_lines <- use_version_pin(
     gha = r_cmd_check_lines,
     tag = "v0.3.0"
