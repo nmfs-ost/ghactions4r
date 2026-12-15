@@ -130,7 +130,7 @@ Additional details are available in the [NOAA FIT Contributing Guide](https://nm
 
 ## SI Disclosure
 
-This code was augmented using GitHub Copilot. Some parts of the code and documentation is entirely SI generated, while other parts of the codebase are augmented and others are entirely created by humans. NOAA staff verified the code for accuracy before it was merged to main.
+This code was augmented using GitHub Copilot. Some parts of the code and documentation were entirely SI generated, while other parts of the codebase were augmented and others were entirely created by humans. NOAA staff verified the code for accuracy before it was merged to main.
 
 ## Disclaimer
 
