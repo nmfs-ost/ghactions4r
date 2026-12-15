@@ -410,7 +410,6 @@ use_doc_and_style_r <- function(workflow_name = "call-doc-and-style-r.yml",
 #' For more information, see [the setup details vignette](https://nmfs-fish-tools.github.io/ghactions4r/articles/set_up.html) before
 #' running this function. This workflow will assume the website is built from
 #' a branch called `gh-pages`.
-#' @inheritParams use_r_cmd_check
 #' @param build_trigger Select the
 #'  [event that triggers the workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#events). Options are:
 #' \describe{
