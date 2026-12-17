@@ -35,6 +35,7 @@ cli
 cmd
 cobertura
 codeToTestRatio
+codebase
 codecov
 codespaces
 commited
