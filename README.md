@@ -125,6 +125,7 @@ Additional details are available in the [NOAA FIT Contributing Guide](https://nm
 - [ ] Create the template workflow for users to use in `inst/templates`. Name it the same as the reusable workflow, but with `call-` in front.
 - [ ] Add a usethis style function to help the user add the workflow by adding the new function to `R/use_r_workflows.R`. Follow the style of the workflows already there.
 - [ ] Add a test (or tests) in `tests/testthat/test-use_r_workflow.R`. Add a new test to the end of the file and follow the style of the existing tests in the script.
+- [ ] [Optional] Test the caller and reusable workflow locally before merging; see the [local GitHub Actions testing guide](tests/README.md).
 - [ ] Add to the "How do I use these workflows in my R package?" section of the readme, showing how to use the usethis style r function.
 - [ ] Open a pull request to main when work is ready for review!
 

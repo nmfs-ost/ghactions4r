@@ -6,6 +6,10 @@
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
+		// Install act to test GitHub Actions from the dev container or Codespaces.
+		"ghcr.io/devcontainers-extra/features/act:1": {},
+		// Let act run Linux job containers using the host's Docker engine.
+		"ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
 		"ghcr.io/rocker-org/devcontainer-features/apt-packages:1": {
 			"packages": "qpdf"			
 		},
