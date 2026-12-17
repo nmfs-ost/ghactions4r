@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">ghactions4r</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.0.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.1.0</span>
       </span>
     </div>
 
@@ -77,6 +77,44 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.1.0" id="ghactions4r-110">ghactions4r 1.1.0<a class="anchor" aria-label="anchor" href="#ghactions4r-110"></a></h2>
+<div class="section level3">
+<h3 id="whats-changed-1-1-0">What’s Changed<a class="anchor" aria-label="anchor" href="#whats-changed-1-1-0"></a></h3>
+<div class="section level4">
+<h4 id="new-features-1-1-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h4>
+<ul><li>
+<strong>Pin third-party actions to commit hashes</strong> by @k-doering-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/276" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/276</a>. This enhances security of the GitHub Actions, while still allowing dependabot to identify automatically when newer versions of the action are available.</li>
+<li>
+<strong>Assign a reviewer automatically in the doc-and-style workflow.</strong> When triggered by a <code>pull_request</code> event, the workflow automatically requests a review from the original PR author on the generated styling PR. No additional configuration is needed @Bai-Li-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/265" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/265</a>
+</li>
+<li>
+<strong>Targeted build triggers that only run on relevant changes to R packages are now available</strong>. Examples are included in the template caller workflow files by @Bai-Li-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/275" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/275</a>
+</li>
+<li>
+<strong>Concurrent runs cancel automatically</strong> in the calc-cov-summaries action by @k-doering-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/254" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/254</a>
+</li>
+<li>
+<strong>Update spell-check workflow WORDLIST handling</strong>. Uses Radix sorting and adds instructions. by @Bai-Li-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/260" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/260</a>
+</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h4>
+<ul><li>
+<strong>Code coverage not uploaded when on a fork</strong> by @e-perl-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/258" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/258</a>. The workflow would fail when on a fork because the permissions weren’t correct to upload results.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="refactor-1-1-0">Refactor<a class="anchor" aria-label="anchor" href="#refactor-1-1-0"></a></h4>
+<ul><li>
+<strong>Remove roxygen templates</strong> and use inheritParams instead by @k-doering-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/274" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/274</a>
+</li>
+<li>
+<strong>Make the workflow generation approach consistent</strong> by @Bai-Li-NOAA in <a href="https://github.com/nmfs-ost/ghactions4r/pull/267" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/pull/267</a>
+</li>
+</ul><p><strong>Full Changelog</strong>: <a href="https://github.com/nmfs-ost/ghactions4r/compare/v1.0.0" class="external-link uri">https://github.com/nmfs-ost/ghactions4r/compare/v1.0.0</a>…v1.1.0</p>
+</div>
+</div>
+</div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.0.0" id="ghactions4r-100">ghactions4r 1.0.0<a class="anchor" aria-label="anchor" href="#ghactions4r-100"></a></h2>
 <p>This is technically the first stable release of ghactions4r. We intend to follow <a href="https://semver.org/" class="external-link">semantic versioning</a> from here on.</p>
