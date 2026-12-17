@@ -39,10 +39,9 @@ there will be no setting added if use_public_rspm is TRUE.}
 reusable workflow. This ensures compatibility with a specific version of
 ghactions4r functions. The tradeoff is that fixes will not happen
 automatically; instead, the user will have to update the pinned version of
-the caller workflow used. See the options by looking at the
-\href{https://github.com/nmfs-ost/ghactions4r/tags}{ghactions4r tags}. Another
-option is to pin to commit hashes, but the user will need to do this by
-manually editing the caller workflow after creation. See
+the caller workflow used. See the \href{https://github.com/nmfs-ost/ghactions4r/tags}{ghactions4r tags}.
+Another option is to pin to commit hashes, but the user will need to do this
+by manually editing the caller workflow after creation. See
 \href{https://docs.github.com/en/actions/reference/security/secure-use}{github documentation on security}
 to understand how this is more secure. Again, the tradeoff is that the
 workflow will not be automatically updated.}
