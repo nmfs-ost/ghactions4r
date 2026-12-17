@@ -1,3 +1,29 @@
+# ghactions4r 1.1.0
+
+## What's Changed
+
+### New features
+
+* **Pin third-party actions to commit hashes** by @k-doering-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/276. This enhances security of the GitHub Actions, while still allowing dependabot to identify automatically when newer versions of the action are available.
+* **Assign a reviewer automatically in the doc-and-style workflow.** When triggered by a `pull_request` event, the workflow automatically requests a review from the original PR author on the generated styling PR. No additional
+configuration is needed @Bai-Li-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/265
+* **Targeted build triggers that only run on relevant changes to R packages are now available**. Examples are included in the template caller workflow files by  @Bai-Li-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/275
+* **Concurrent runs cancel automatically** in the calc-cov-summaries action by @k-doering-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/254
+* **Update spell-check workflow WORDLIST handling**. Uses Radix sorting and adds instructions. by @Bai-Li-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/260
+
+### Bug fixes
+
+* **Code coverage not uploaded when on a fork** by @e-perl-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/258. The workflow would fail when on a fork because the permissions weren't correct to upload results.
+
+
+### Refactor
+
+* **Remove roxygen templates** and use inheritParams instead by @k-doering-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/274
+* **Make the workflow generation approach consistent** by @Bai-Li-NOAA in https://github.com/nmfs-ost/ghactions4r/pull/267
+
+**Full Changelog**: https://github.com/nmfs-ost/ghactions4r/compare/v1.0.0...v1.1.0
+
+
 # ghactions4r 1.0.0
 
 This is technically the first stable release of ghactions4r. We intend to follow [semantic versioning](https://semver.org/) from here on.
