@@ -4,7 +4,6 @@
 #'
 #' Basically check that it is a filename that ends in .yml
 #' @noRd
-#' @template workflow_name
 check_workflow_name <- function(workflow_name) {
   stopifnot(is.character(workflow_name))
   stopifnot(length(workflow_name) == 1)
